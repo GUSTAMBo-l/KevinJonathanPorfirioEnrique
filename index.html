@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego de Matemáticas Básicas</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg,#4CAF50,#2196F3);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        margin:0;
+    }
+
+    .juego{
+        background:white;
+        padding:30px;
+        border-radius:15px;
+        text-align:center;
+        box-shadow:0 0 15px rgba(0,0,0,0.3);
+        width:350px;
+    }
+
+    h1{
+        color:#333;
+    }
+
+    .pregunta{
+        font-size:30px;
+        margin:20px 0;
+        font-weight:bold;
+    }
+
+    input{
+        width:120px;
+        padding:10px;
+        font-size:20px;
+        text-align:center;
+    }
+
+    button{
+        margin-top:15px;
+        padding:10px 20px;
+        font-size:18px;
+        background:#4CAF50;
+        color:white;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#388E3C;
+    }
+
+    .mensaje{
+        margin-top:15px;
+        font-size:20px;
+        font-weight:bold;
+    }
+
+    .puntos{
+        margin-top:15px;
+        font-size:18px;
+    }
+</style>
+</head>
+<body>
+
+<div class="juego">
+    <h1>🧮 Matemáticas Básicas</h1>
+
+    <div class="pregunta" id="pregunta"></div>
+
+    <input type="number" id="respuesta" placeholder="Respuesta">
+
+    <br>
+
+    <button onclick="verificar()">Comprobar</button>
+
+    <div class="mensaje" id="mensaje"></div>
+
+    <div class="puntos">
+        Puntos: <span id="puntos">0</span>
+    </div>
+</div>
+
+<script>
+let num1, num2, respuestaCorrecta;
+let puntos = 0;
+
+function nuevaPregunta(){
+    num1 = Math.floor(Math.random() * 20) + 1;
+    num2 = Math.floor(Math.random() * 20) + 1;
+
+    const operaciones = ["+", "-", "*"];
+    const op = operaciones[Math.floor(Math.random() * operaciones.length)];
+
+    if(op === "+"){
+        respuestaCorrecta = num1 + num2;
+    }else if(op === "-"){
+        respuestaCorrecta = num1 - num2;
+    }else{
+        respuestaCorrecta = num1 * num2;
+    }
+
+    document.getElementById("pregunta").textContent =
+        `${num1} ${op} ${num2} = ?`;
+
+    document.getElementById("respuesta").value = "";
+}
+
+function verificar(){
+    const respuestaUsuario =
+        Number(document.getElementById("respuesta").value);
+
+    const mensaje = document.getElementById("mensaje");
+
+    if(respuestaUsuario === respuestaCorrecta){
+        mensaje.textContent = "✅ ¡Correcto!";
+        mensaje.style.color = "green";
+        puntos++;
+    }else{
+        mensaje.textContent =
+            `❌ Incorrecto. Era ${respuestaCorrecta}`;
+        mensaje.style.color = "red";
+    }
+
+    document.getElementById("puntos").textContent = puntos;
+
+    setTimeout(nuevaPregunta, 1500);
+}
+
+nuevaPregunta();
+</script>
+
+</body>
+</html>
